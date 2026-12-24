@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>תשובות לחוברות התיכון</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Heebo;font-weight:100 900;font-display:swap;src:url(../font/heebo-hebrew-wght-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:100 900;font-display:swap;src:url(../font/heebo-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161a0e);--ink:light-dark(#23261b,#eef1e2);--soft:light-dark(#5c6150,#b3b99f);--line:light-dark(#d9dfc4,#3a4127);--tint:light-dark(#f1f5da,#232a13);--band:light-dark(#4b6308,#33440a);--green:light-dark(#4b6308,#c3da63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff}
+.in{max-width:720px;margin:auto;padding:20px 18px}
+header .in{padding-block:22px 24px}
+.tag{display:inline-block;background:#fff;color:#4b6308;font-weight:800;font-size:18px;padding:3px 12px;border-radius:6px}
+h1{font-size:clamp(26px,7vw,36px);line-height:1.12;margin:12px 0 0;font-weight:800;text-wrap:balance}
+header p{margin:8px 0 0;font-size:17px;color:#eef4d3}
+h2{font-size:21px;margin:26px 0 8px;line-height:1.25}
+section{border-top:2px solid var(--green);padding:14px 0 20px}
+section h2{margin:0 0 6px;font-size:22px}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,7.4em) minmax(0,1fr);gap:8px 12px}
+dt{color:var(--soft);font-size:15px;padding-top:2px}dd{margin:0}
+.m{margin:0 0 8px;line-height:1.3}.m:last-child{margin:0}.m b{display:block;font-weight:700;font-size:19px}.m span{display:block;color:var(--soft);font-size:15px;direction:ltr;text-align:right}
+p.t{margin:0 0 12px}.q{font-weight:700;background:var(--tint);padding:12px 14px;border-radius:8px;margin:0 0 14px}
+ol,ul{margin:0;padding-inline-start:1.4em}li{margin:0 0 8px}
+.sub{color:var(--soft);margin:0 0 8px}
+figure{margin:18px 0}img{width:100%;height:auto;background:#fff;border-radius:8px;display:block}figcaption{font-size:15px;color:var(--soft);margin-bottom:6px}
+.note{background:var(--tint);padding:10px 14px;border-radius:8px;font-size:16px;margin:18px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 8px}
+a{color:var(--green)}
+nav a,.list a{display:flex;align-items:center;min-height:46px;text-decoration:none}
+nav a{border:2px solid var(--green);border-radius:8px;padding:6px 16px;font-weight:700}
+nav a.main{background:var(--band);border-color:var(--band);color:#fff}
+.list{list-style:none;padding:0;margin:0}.list li{margin:0;border-top:1px solid var(--line)}
+.list a{gap:12px;color:var(--ink);padding:6px 0}.list b{color:var(--green);flex:0 0 5.2em}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}footer:empty{display:none}footer p{margin:0 0 6px}footer .en{direction:ltr;text-align:right}
+a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.qa{display:block;margin:0 0 20px}.qa dt{font-size:16px;padding:0}.qa dd{font-size:20px;font-weight:700;margin:0 0 14px}mark{background:var(--tint);color:var(--green);font-weight:800;padding:0 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<header><div class="in"><span class="tag" id="tag">בדיקה עצמית</span><h1 id="h1">התשובה נטענת</h1><p id="sub"></p></div></header>
+<main class="in" id="main"></main>
+<footer class="in" id="credit"></footer>
+<script>
+{
+const BOOKS = {gav: 'חוברת תרגילי גב – גרסת תיכון', haze: 'חוברת תרגילי חזה – גרסת תיכון', yad: 'חוברת תרגילי ידיים – גרסת תיכון', katef: 'חוברת תרגילי כתפיים – גרסת תיכון', shehem: 'חוברת תרגילי כתפיים ושכמות – גרסת תיכון', merkaz: 'חוברת תרגילי מרכז גוף – גרסת תיכון', regel: 'חוברת תרגילי רגליים – גרסת תיכון'};
+const cache = {}, $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; };
+
+// "Latissimus dorsi (רחב גבי)" -> Latin name above, Hebrew name below
+const muscle = s => {
+  const m = s.match(/^([A-Za-z][^\u0590-\u05FF]*?)\s*\(([\u0590-\u05FF][^()]*(?:\([^()]*\)[^()]*)*)\)$/);
+  return m ? el('p', {className: 'm'}, el('b', {textContent: m[2]}), el('span', {textContent: m[1]})) : el('p', {className: 'm', textContent: s === '–' ? 'אין' : s});
+};
+const row = (name, vals) => [el('dt', {textContent: name}), el('dd', {}, ...vals)];
+const words = t => t.split(/\{([^}]+)\}/).map((x, i) => i % 2 ? el('mark', {textContent: x}) : x);
+
+const draw = {
+  p: b => el('p', {className: 't', textContent: b.text}),
+  q: b => el('p', {className: 'q', textContent: b.text}),
+  list: b => el('ol', {}, ...b.items.map(t => el('li', {textContent: t}))),
+  img: b => el('figure', {}, el('figcaption', {textContent: b.alt}), el('img', {src: b.src, width: b.w, height: b.h, alt: b.alt}), b.hidden?.length ? el('p', {className: 'sub', textContent: 'שרירים שלא רואים במפה, או כמעט לא רואים: '}, el('bdi', {textContent: b.hidden.join(', ')})) : null,
+    b.missing ? el('p', {className: 'sub', textContent: b.missing}) : null),
+  // a short question and its answer
+  qa: b => el('dl', {className: 'qa'}, ...b.rows.flatMap(([q, a]) => [el('dt', {textContent: q}), el('dd', {textContent: a})])),
+  // sentences with the words that were missing in the booklet
+  cloze: b => el('ol', {}, ...b.items.map(t => el('li', {}, ...words(t)))),
+  cards: b => el('div', {}, ...b.rows.map(r => el('section', {}, el('h2', {textContent: r.h}),
+    r.sub ? el('p', {className: 'sub', textContent: r.sub}) : null,
+    r.pairs ? el('dl', {}, ...r.pairs.flatMap(([k, v]) => row(k, v.map(muscle)))) : null,
+    r.cloze ? el('p', {className: 'm'}, ...words(r.cloze)) : null,
+    r.items ? el('div', {}, ...r.items.map(muscle)) : null))),
+};
+
+async function load(id) {
+  if (!cache[id]) { const r = await fetch(`data/${id}.json`, {cache: 'no-cache'}); if (!r.ok) throw new Error(r.status); cache[id] = JSON.parse((await r.text()).replace(/(\d)–(?=\d)/g, '$1\u2060–\u2060')); }
+  return cache[id];
+}
+const where = (d, it) => it.exercise ? `תרגיל ${it.exercise}: ${d.names[it.exercise]}` : d.title;
+const tagOf = it => /^\d/.test(it.label) ? 'בדיקה ' + it.label : it.label;
+
+function showList(d) {
+  $('tag').textContent = 'כל התשובות'; $('h1').textContent = d.title; $('sub').textContent = 'בחרו את המספר שמודפס מתחת לקוד בחוברת.';
+  const groups = [];
+  for (const it of d.items) { const g = where(d, it), last = groups.at(-1); last && last.g === g ? last.items.push(it) : groups.push({g, items: [it]}); }
+  $('main').replaceChildren(...groups.flatMap(({g, items}) => [
+    el('h2', {textContent: g === d.title ? 'השוואות ומקרים' : g}),
+    el('ul', {className: 'list'}, ...items.map(it => el('li', {}, el('a', {href: `#${d.id}-${it.key}`}, el('b', {textContent: it.label}), el('span', {textContent: it.title})))))]));
+}
+
+function showItem(d, i) {
+  const it = d.items[i], next = d.items[i + 1];
+  $('tag').textContent = tagOf(it); $('h1').textContent = it.title; $('sub').textContent = where(d, it);
+  $('main').replaceChildren(...it.blocks.map(b => draw[b.t](b)),
+    ...(it.note === 'free' ? [el('p', {className: 'note', textContent: 'זו תשובה לדוגמה. גם ניסוח אחר יכול להיות נכון.'})] : []),
+    el('nav', {}, next ? el('a', {className: 'main', href: `#${d.id}-${next.key}`, textContent: 'הבא: ' + tagOf(next)}) : null, el('a', {href: `#${d.id}-index`, textContent: 'כל התשובות'})));
+}
+
+async function route() {
+  const h = decodeURIComponent(location.hash.slice(1)), id = h.split('-')[0] in BOOKS ? h.split('-')[0] : Object.keys(BOOKS)[0];
+  try {
+    const d = await load(id), i = d.items.findIndex(it => `${id}-${it.key}` === h);
+    i < 0 ? showList(d) : showItem(d, i);
+    $('credit').replaceChildren(...(d.credit ? [el('p', {textContent: d.credit.he}), ...d.credit.en.map(([t, href]) => el('p', {className: 'en'}, el('a', {href, textContent: t, target: '_blank', rel: 'noopener'})))] : []));
+  } catch (e) {
+    $('h1').textContent = 'התשובה לא נטענה'; $('sub').textContent = 'בדקו את החיבור לאינטרנט וסרקו שוב.';
+  }
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
